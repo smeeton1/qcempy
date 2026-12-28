@@ -10,7 +10,7 @@ on:
 jobs:
   test:
     name: Run pytest
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, qcempy] #ubuntu-latest
 
     steps:
       # Get repository source code
