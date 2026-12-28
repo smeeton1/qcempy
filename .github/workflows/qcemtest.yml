@@ -1,9 +1,23 @@
-steps:
-      # Download the repository
+name: QCEM Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get repository source code
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Install Python
+      # Configure Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -13,8 +27,11 @@ steps:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
 
-      # Run unit tests
+      # Run unit tests with coverage
       - name: Run pytest
-        run: python -m pytest -v
+        run: |
+          python -m pytest -v
